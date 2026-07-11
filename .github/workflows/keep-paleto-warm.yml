@@ -1,0 +1,11 @@
+name: keep-paleto-warm
+# Pings paleto.gg so Render's free tier doesn't cold-start (sleeps after ~15 min idle).
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # best-effort every ~10 min
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -m 30 -o /dev/null -w "paleto.gg -> %{http_code} in %{time_total}s\n" https://paleto.gg/api/meta || true
